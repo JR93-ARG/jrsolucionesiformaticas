@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jr93-arg.github.io/jrsolucionesiformaticas/sitemap.xml
