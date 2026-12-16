@@ -6,7 +6,8 @@ Sitio estático (HTML + CSS + JS, sin framework) publicado con GitHub Pages.
 - `index.html` — todo el contenido
 - `assets/css/style.css`, `assets/js/main.js`
 - `assets/fonts/` — Archivo (variable), autoalojada
-- `assets/img/projects/<proyecto>/` — capturas. Computadora: `d-NN-{800,1366}.webp`; celular: `m-NN-{390,780}.webp` (los proyectos más viejos usan `NN-{800,1400}.webp`, solo computadora). Todas con datos de ejemplo o pixelados.
+- `assets/img/projects/<proyecto>/` — capturas. Computadora: `d-NN-{800,1366}.webp`; celular: `m-NN-{390,780}.webp` (solo las apps de escritorio Estadística y Control de Personal conservan `NN-{800,1400}.webp`). Todas son capturas de los sistemas en funcionamiento con datos inventados.
+- `assets/img/logos/<app>.webp` — logo de cada aplicación (160 px), usado junto al nombre en toda la página
 - `assets/img/taller/NN-{600,1200}.webp` — fotos del taller
 
 ## Qué tiene la página
