@@ -18,3 +18,10 @@ Seguridad: sin formularios que envíen datos a un servidor (el contacto abre Wha
 ## Agregar un proyecto o capturas
 Cada proyecto es un `<article class="case">` con un `.media` que tiene un panel por vista (`.pane` con `data-v="d"` o `"m"`). Sumá las capturas en WebP en `assets/img/projects/<proyecto>/` con los nombres de arriba. Las capturas nuevas se sacan con el sistema corriendo con datos de ejemplo (nunca con datos reales).
 Antes de subir capturas: pixelá nombres, DNI, teléfonos, direcciones y rutas de archivos.
+
+## Estructura de la página
+
+- **Portada:** título, accesos rápidos y una vitrina que rota sola entre cinco trabajos (computadora + celular).
+- **Nuestros trabajos:** grilla de tarjetas con filtros (Negocios, Apps y herramientas, Instituciones, Escritorio). Cada tarjeta abre una ficha (`<dialog>`) armada desde un `<template id="t-<trabajo>">`; el enlace `#<trabajo>` abre esa ficha directamente.
+- **Lo que podemos sumar a tu sistema:** IA, facturación ARCA, Google, WhatsApp, apps instalables, QR, PDF/Excel, cobros y seguridad.
+- Reparaciones, tiendas, preguntas y contacto. En celular hay una barra fija abajo (WhatsApp, Apps, Contacto).
