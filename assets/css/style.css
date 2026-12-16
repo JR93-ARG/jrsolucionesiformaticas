@@ -246,3 +246,23 @@ h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line
  .hs-wrap{aspect-ratio:1.5/1}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.ht.on .prog{animation:none;transform:scaleX(1)}}
+
+/* vistas: computadora / celular */
+.vt{display:inline-flex;gap:4px;padding:4px;margin-bottom:14px;background:#E4EAEE;border-radius:12px}
+.vb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font:600 .95rem/1 var(--f);cursor:pointer}
+.vb[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,27,43,.18)}
+.vb:not([aria-pressed=true]):hover{background:#ffffff80}
+.vonly{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--muted);font-weight:600}
+.pane[hidden]{display:none}
+.phone{width:min(292px,100%);margin:0 auto;padding:10px;border-radius:38px;background:#0B1B2B;box-shadow:0 30px 70px -36px rgba(11,27,43,.6),0 0 0 1px rgba(11,27,43,.12)}
+.phone-in{border-radius:28px;overflow:hidden;background:#fff}
+.phone .shot-btn{aspect-ratio:390/843;background:#fff}
+.phone .shot-img{object-fit:cover;object-position:top}
+.pane-m .thumbs{justify-content:center}
+.pane-m .thumb{width:54px;aspect-ratio:390/843;background:#fff}
+.pane-m .thumb img{object-position:top}
+.vlink{font-weight:600;color:var(--blue)}
+.apps~.sub,.webs~.sub{margin-top:clamp(40px,6vw,72px)}
+.webs~.cases{margin-top:28px}
+.phone.r169 .shot-btn{aspect-ratio:9/16}
+.pane-m:has(.r169) .thumb{aspect-ratio:9/16}

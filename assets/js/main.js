@@ -37,14 +37,21 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(idx-1);if(e.key===
 const phs=$$('.ph'),photos=phs.map(b=>{const im=$('img',b);return{src:im.src.replace('-600.webp','-1200.webp'),cap:im.alt}});
 phs.forEach((b,i)=>b.addEventListener('click',()=>openLb(photos,i,b)));
 
-/* case galleries */
+/* case galleries: computadora / celular */
 $$('.media').forEach(m=>{
- const slug=m.dataset.slug,img=$('.shot-img',m),cap=$('.cap',m),th=$$('.thumb',m);let c=Math.max(0,th.findIndex(t=>t.getAttribute('aria-pressed')==='true'));
- const items=th.map(t=>({src:`assets/img/projects/${slug}/${t.dataset.n}-1400.webp`,cap:t.dataset.cap}));
- th.forEach((t,i)=>t.addEventListener('click',()=>{c=i;const b=`assets/img/projects/${slug}/${t.dataset.n}`;
-  img.src=b+'-800.webp';img.srcset=`${b}-800.webp 800w, ${b}-1400.webp 1400w`;img.width=t.dataset.w;img.height=t.dataset.h;img.alt=t.dataset.cap;cap.textContent=t.dataset.cap;
-  th.forEach(x=>x.setAttribute('aria-pressed',x===t))}));
- $('.shot-btn',m).addEventListener('click',e=>openLb(items,c,e.currentTarget));
+ const cap=$('.cap',m),panes=$$('.pane',m),vbs=$$('.vb',m);
+ const state=panes.map(p=>{
+  const img=$('.shot-img',p),th=$$('.thumb',p);let c=Math.max(0,+p.dataset.start||0);
+  const big=t=>`${t.dataset.b}-${t.dataset.l}.webp`,items=th.map(t=>({src:big(t),cap:t.dataset.cap}));
+  th.forEach((t,i)=>t.addEventListener('click',()=>{c=i;const b=t.dataset.b,s=t.dataset.s,l=t.dataset.l;
+   img.src=`${b}-${s}.webp`;img.srcset=`${b}-${s}.webp ${s}w, ${b}-${l}.webp ${l}w`;img.width=t.dataset.w;img.height=t.dataset.h;img.alt=t.dataset.cap;cap.textContent=t.dataset.cap;
+   th.forEach(x=>x.setAttribute('aria-pressed',x===t))}));
+  $('.shot-btn',p).addEventListener('click',e=>openLb(items,c,e.currentTarget));
+  return {p,th,get cap(){return th[c]?th[c].dataset.cap:''}};
+ });
+ vbs.forEach(b=>b.addEventListener('click',()=>{
+  vbs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  state.forEach(s=>{const on=s.p.dataset.v===b.dataset.v;s.p.hidden=!on;if(on)cap.textContent=s.cap})}));
 });
 
 /* form -> WhatsApp */
