@@ -47,7 +47,13 @@ const visible=()=>$$('#grid li:not([hidden]) .card').map(b=>b.dataset.open);
 function openFicha(k,from){
  const t=document.getElementById('t-'+k);if(!t)return;
  fk=k;fopen=from||document.activeElement;
- fbody.replaceChildren(t.content.cloneNode(true));initMedia(fbody);fbody.scrollTop=0;
+ fbody.replaceChildren(t.content.cloneNode(true));initMedia(fbody);
+ const actions=$('.body .btn-row',fbody);
+ if(actions&&!actions.querySelector('a[href*="wa.me"]')){
+ const link=document.createElement('a');link.href='https://wa.me/543812235528?text='+encodeURIComponent('Hola, quisiera consultar por un desarrollo similar a '+$('.body h3',fbody).textContent.trim()+'.');
+ link.textContent='Consultar por algo similar ↗';link.target='_blank';link.rel='noopener';link.className='btn btn-line';actions.append(link);
+ }
+fbody.scrollTop=0;
  const v=visible().includes(k)?visible():$$('.card').map(b=>b.dataset.open);
  fn.textContent=`${v.indexOf(k)+1} de ${v.length}`;
  if(!fi.open){fi.showModal();root.classList.add('lock')}
@@ -62,21 +68,52 @@ fi.addEventListener('close',()=>{root.classList.remove('lock');history.replaceSt
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openFicha(b.dataset.open,b)});
 
 /* filtros */
-const fts=$$('.ft');
-const setFilter=f=>{fts.forEach(t=>t.setAttribute('aria-pressed',t.dataset.f===f));
- $$('#grid li').forEach(li=>{li.hidden=!(f==='todos'||li.dataset.cat.split(' ').includes(f))})};
+const fts=$$('.filters .ft'), search=$('#find'), cards=$$('#grid>li');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let category='todos';
+const terms=cards.map(li=>{
+ const k=$('.card',li).dataset.open;
+ return norm(li.innerText+' '+li.textContent+' '+$('#t-'+k).content.querySelector('.lede')?.textContent);
+});
+function applyFilter(){
+ const q=norm(search.value.trim());
+ let n=0;
+ cards.forEach((li,i)=>{
+  li.hidden=!(category==='todos'||li.dataset.cat.split(' ').includes(category))||!terms[i].includes(q);
+  if(!li.hidden)n++;
+  li.classList.toggle('featured',!q&&category==='todos'&&i<2);
+ });
+ $('#count').textContent=n+(n===1?' proyecto':' proyectos');
+ $('#none').hidden=n>0;
+}
+function setFilter(f){
+ category=f;fts.forEach(t=>t.setAttribute('aria-pressed',t.dataset.f===f));applyFilter();
+}
+search.addEventListener('input',applyFilter);
 fts.forEach(t=>t.addEventListener('click',()=>setFilter(t.dataset.f)));
-$$('[data-go]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.go)));
-
+$$('[data-go],#none button').forEach(a=>a.addEventListener('click',()=>{search.value='';setFilter(a.dataset.go||'todos')}));
+applyFilter();
+const services=$$('input[name=svc]');
+const prompts=['Quiero organizar las ventas y el stock de mi local.','¿Qué equipo tenés y qué falla presenta?','¿Qué producto estás buscando?','¿Qué vendés y cómo entregás tus pedidos?','¿Qué sistema te gustaría probar?','¿Qué app necesitás o querés desarrollar?'];
+services.forEach((radio,i)=>radio.onchange=()=>{$('[name=msg]').placeholder=prompts[i]});
+$$('[data-svc]').forEach(a=>a.onclick=()=>{const r=services[Number(a.dataset.svc)];r.checked=true;r.onchange()});
 /* portada: avanza sola al terminar la barra */
 const slides=$$('.hs'),hps=$$('.hp'),tabs=$$('.ht'),url=$('#stage-url');let cur=0;
 const go=i=>{cur=(i+slides.length)%slides.length;
  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
  hps.forEach((s,k)=>s.classList.toggle('on',k===cur));
  tabs.forEach((t,k)=>{t.classList.remove('on');t.setAttribute('aria-pressed',k===cur)});
- void tabs[cur].offsetWidth;tabs[cur].classList.add('on');url.textContent=slides[cur].dataset.url};
+ void tabs[cur].offsetWidth;tabs[cur].classList.add('on');const title=tabs[cur].textContent.trim();
+ url.textContent=title;$('#announce').textContent=title;
+ $('#hs-open').setAttribute('aria-label','Ver proyecto '+title)};
+$('#prevjr').onclick=()=>go(cur-1);
+$('#nextjr').onclick=()=>go(cur+1);
+go(0);let startX,startY;
+const stage=$('#stage');
+stage.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>55&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-startY))go(cur-Math.sign(d))},{passive:true});
 tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
-tabs.forEach(t=>t.addEventListener('animationend',e=>{if(e.target.classList.contains('prog'))go(cur+1)}));
+
 tabs[0].classList.remove('on');void tabs[0].offsetWidth;tabs[0].classList.add('on');
 $('#hs-open').addEventListener('click',e=>openFicha(slides[cur].dataset.open,e.currentTarget));
 
